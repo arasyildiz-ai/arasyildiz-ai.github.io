@@ -71,22 +71,54 @@ footer:has(.image-credits){flex-wrap:wrap}.image-credits{flex-basis:100%}.image-
 .imperial-entry > .date{margin:0}
 .thesis-figures{display:grid;grid-template-columns:repeat(2,minmax(0,380px));gap:20px;align-items:start}
 @media (max-width:680px){.thesis-figures{grid-template-columns:minmax(0,1fr)}}
+
+.profile-overview{display:grid;grid-template-columns:220px minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start}
+.profile-sidebar h1{font-size:clamp(2rem,4vw,2.7rem);margin:.65rem 0 .25rem}
+.profile-portrait{
+  display:block;width:100%;max-width:180px;height:auto;aspect-ratio:1;
+  background:var(--soft);border:1px solid var(--line);border-radius:16px;
+  object-fit:cover;
+}
+.profile-sidebar .links{margin-top:12px;gap:12px}
+.profile-content .bio p:first-child{margin-top:0}
+.profile-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:24px}
+.profile-columns section{padding:0;border:0}
+.profile-columns h2{font-size:1.35rem}
+.profile-columns .interest-groups{grid-template-columns:1fr;gap:10px}
+.profile-columns .interests{gap:5px}
+.profile-columns .interests li{padding:2px 7px}
+.profile-columns .entry{display:block;padding:0 0 12px;border:0}
+.profile-columns .entry p{margin-block:4px}
+@media (max-width:760px){
+  .profile-overview{grid-template-columns:minmax(0,1fr);gap:24px}
+}
+@media (max-width:500px){
+  .profile-columns{grid-template-columns:minmax(0,1fr)}
+}
+.profile-sidebar .links a{
+  display:grid;place-items:center;width:40px;height:40px;border-radius:8px;
+  background:var(--soft);border:1px solid var(--line);
+}
+.profile-sidebar .links a:hover{border-color:var(--accent)}
 </style>
 </head>
 <body>
 <header><a class="brand" href="#about">Aras Yıldız</a><div class="header-actions"><nav aria-label="Main navigation"><a href="#about">About</a><a href="#research">Research</a><a href="#publications">Publications</a><a href="#experience">Experience</a><a href="#education">Education</a></nav><button aria-pressed="false" class="theme-toggle" id="theme" type="button">Dark mode</button></div></header>
 <main>
-<div class="hero" id="about">
-<div class="eyebrow">Personal website</div>
-<h1>Aras Yıldız</h1>
+<div class="hero profile-overview" id="about">
+  <div class="profile-sidebar">
+    <img class="profile-portrait" src="assets/profile-picture.jpg" alt="Aras Yıldız" width="412" height="412">
+    <h1>Aras Yıldız</h1>
 <p class="subtitle">Machine Learning Research &amp; Engineering</p>
 <p class="location">Amsterdam, Netherlands</p>
-<div class="bio"><p>I am a machine learning engineer with a background in applied machine learning research, representation learning and large-scale distributed systems. Currently, I lead an AI development team at ELTEMATE, working on retrieval-augmented language models, model evaluation and tool-using agents.</p>
+    <div class="links"><a href="mailto:arasyildiz1@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h20v14H2zm1 1 9 7 9-7"/></svg></a><a href="https://github.com/ArasStar" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4 1-4-2-6-2m13 4v-3a3 3 0 0 0-.8-2.2c2.6-.3 5.3-1.3 5.3-6A4.7 4.7 0 0 0 19.2 7a4.4 4.4 0 0 0-.1-3.2s-1-.3-3.3 1.3a11 11 0 0 0-5.8 0C7.7 3.5 6.7 3.8 6.7 3.8A4.4 4.4 0 0 0 6.6 7a4.7 4.7 0 0 0-1.3 3.3c0 4.7 2.7 5.7 5.3 6A3 3 0 0 0 10 18v3"/></svg></a><a href="https://www.linkedin.com/in/arasyildiz/" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9v10m0-14v.1M10 19V9m0 4a4 4 0 0 1 8 0v6"/></svg></a><!-- Add a CV link here when a public-safe PDF is available. --></div>
+  </div>
+  <div class="profile-content">
+    <div class="bio"><p>I am a machine learning engineer with a background in applied machine learning research, representation learning and large-scale distributed systems. Currently, I lead an AI development team at ELTEMATE, working on retrieval-augmented language models, model evaluation and tool-using agents.</p>
 <p>Previously, I conducted research at MD Anderson Cancer Center on multimodal learning from medical images and clinical reports, and worked as a software engineer at Google. I hold an MSc in Machine Learning from Imperial College London.</p>
 <p>I am interested in how machine learning models learn useful representations, adapt to new tasks and modalities, and can be trained and evaluated effectively.</p></div>
-<div class="links"><a href="mailto:arasyildiz1@gmail.com">Email</a><a href="https://github.com/ArasStar">GitHub</a><a href="https://www.linkedin.com/in/arasyildiz/">LinkedIn</a><!-- Add a CV link here when a public-safe PDF is available. --></div>
-</div>
-<section aria-labelledby="interests-title">
+    <div class="profile-columns">
+      <section aria-labelledby="interests-title">
   <h2 id="interests-title">Research interests</h2>
   <div class="interest-groups">
     <div><h3>Methods</h3><ul class="interests"><li>Deep learning optimization</li><li>Graph neural networks</li><li>Diffusion models</li><li>Causal inference</li></ul></div>
@@ -94,6 +126,10 @@ footer:has(.image-credits){flex-wrap:wrap}.image-credits{flex-basis:100%}.image-
     <div><h3>Applications</h3><ul class="interests"><li>Machine learning for medical imaging</li><li>Energy market forecasting</li></ul></div>
   </div>
 </section>
+      <section id="education"><h2>Education</h2><article class="entry"><div class="date">2018–2019</div><div><h3>MSc in Machine Learning</h3><p class="org has-institution-icon"><a class="institution-link" href="https://www.imperial.ac.uk/" aria-label="Imperial College London official website"><img class="institution-icon" src="assets/institutions/imperial.png" width="24" height="24" alt=""></a><span>Imperial College London</span></p></div></article><article class="entry"><div class="date">2014–2018</div><div><h3>BSc in Computer Science</h3><p class="org has-institution-icon"><a class="institution-link" href="https://www.sabanciuniv.edu/en" aria-label="Sabancı University official website"><img class="institution-icon" src="assets/institutions/sabanci.png" width="24" height="24" alt=""></a><span>Sabancı University · Minor in Business Analytics</span></p><p class="has-institution-icon"><a class="institution-link" href="https://www.runi.ac.il/en" aria-label="Reichman University official website"><img class="institution-icon" src="assets/institutions/reichman.png" width="24" height="24" alt=""></a><span>Exchange studies at Reichman University (IDC Herzliya).</span></p></div></article></section>
+    </div>
+  </div>
+</div>
 <section id="research"><div class="section-heading"><h2>Selected research &amp; technical work</h2><button aria-pressed="false" class="theme-toggle" id="motion" type="button">Pause animations</button></div><p class="figure-note">Illustrations explain general methods; they do not represent proprietary systems, patient data from these projects or measured results.</p>
 <article class="entry has-art md-anderson-entry"><div class="date">2024–2025</div><div class="research-intro"><div class="entry-copy"><h3>Multimodal representation learning for oncology</h3><p class="org has-institution-icon"><a class="institution-link" href="https://www.mdanderson.org/" aria-label="MD Anderson Cancer Center official website"><img class="institution-icon" src="assets/institutions/mdanderson.png" width="24" height="24" alt=""></a><span>MD Anderson Cancer Center · Research Scholar</span></p><p>Built a FAISS-based patient retrieval system and evaluated retrieval quality with radiologists. Fine-tuned CLIP-style vision–language models in PyTorch on HPC infrastructure to embed oncology images and clinical reports in a shared space.</p>
 <p>Used MedSAM to segment abdominal scans, explored LLM-based question answering about the images, and investigated multi-GPU training under memory constraints.</p>
@@ -284,7 +320,7 @@ footer:has(.image-credits){flex-wrap:wrap}.image-credits{flex-basis:100%}.image-
 <article class="entry"><div class="date">Mar 2025–Present</div><div><h3>AI Team Lead / Machine Learning Engineer</h3><p class="org has-institution-icon"><a class="institution-link" href="https://www.eltemate.com/" aria-label="ELTEMATE official website"><img class="institution-icon" src="assets/institutions/eltemate.png" width="24" height="24" alt=""></a><span>ELTEMATE · Amsterdam, Netherlands</span></p><p>Lead a team of four AI developers, guiding technical direction, evaluation and production ML delivery.</p></div></article>
 <article class="entry"><div class="date">Feb 2024–Feb 2025</div><div><h3>Data Scientist (Research Scholar)</h3><p class="org has-institution-icon"><a class="institution-link" href="https://www.mdanderson.org/" aria-label="MD Anderson Cancer Center official website"><img class="institution-icon" src="assets/institutions/mdanderson.png" width="24" height="24" alt=""></a><span>MD Anderson Cancer Center · Texas, United States</span></p><p>Researched multimodal learning for patient retrieval, segmentation and decision support.</p></div></article>
 <article class="entry has-art"><div class="date">Aug 2022–Aug 2023</div><div class="entry-copy"><h3>Software Engineer</h3><p class="org has-institution-icon"><a class="institution-link" href="https://about.google/" aria-label="Google official website"><img class="institution-icon" src="assets/institutions/google.png" width="24" height="24" alt=""></a><span>Google · London, United Kingdom</span></p><p>Engineered distributed streaming infrastructure, focusing on performance, reliability and real-time observability.</p></div><figure class="research-figure"><svg aria-labelledby="net-title net-desc" class="diagram tint-blue" role="img" viewBox="0 0 300 170" xmlns="http://www.w3.org/2000/svg"><title id="net-title">Distributed streaming</title><desc id="net-desc">Edge nodes connect with a data center in a conceptual network.</desc><rect class="node tint-violet" height="64" rx="6" width="84" x="108" y="53"></rect><text class="" text-anchor="middle" x="150" y="80">Data center</text><text class="" text-anchor="middle" x="150" y="94">Streaming</text><rect class="node tint-blue" height="40" rx="6" width="59" x="14" y="15"></rect><text class="tiny" text-anchor="middle" x="43.5" y="39">Edge node</text><path class="edge" d="M43.5 55L108 70"></path><path class="track" d="M43.5 55L108 70"></path><rect class="node tint-green" height="40" rx="6" width="59" x="14" y="112"></rect><text class="tiny" text-anchor="middle" x="43.5" y="136">Edge node</text><path class="edge" d="M43.5 112L108 100"></path><path class="track" d="M43.5 112L108 100"></path><rect class="node tint-gold" height="40" rx="6" width="59" x="227" y="15"></rect><text class="tiny" text-anchor="middle" x="256.5" y="39">Edge node</text><path class="edge" d="M256.5 55L192 70"></path><path class="track" d="M256.5 55L192 70"></path><rect class="node tint-blue" height="40" rx="6" width="59" x="227" y="112"></rect><text class="tiny" text-anchor="middle" x="256.5" y="136">Edge node</text><path class="edge" d="M256.5 112L192 100"></path><path class="track" d="M256.5 112L192 100"></path><text class="tiny" text-anchor="middle" x="150" y="151">Distributed data flow</text></svg><figcaption>Distributed streaming</figcaption></figure></article></section>
-<section id="education"><h2>Education</h2><article class="entry"><div class="date">2018–2019</div><div><h3>MSc in Machine Learning</h3><p class="org has-institution-icon"><a class="institution-link" href="https://www.imperial.ac.uk/" aria-label="Imperial College London official website"><img class="institution-icon" src="assets/institutions/imperial.png" width="24" height="24" alt=""></a><span>Imperial College London</span></p></div></article><article class="entry"><div class="date">2014–2018</div><div><h3>BSc in Computer Science</h3><p class="org has-institution-icon"><a class="institution-link" href="https://www.sabanciuniv.edu/en" aria-label="Sabancı University official website"><img class="institution-icon" src="assets/institutions/sabanci.png" width="24" height="24" alt=""></a><span>Sabancı University · Minor in Business Analytics</span></p><p class="has-institution-icon"><a class="institution-link" href="https://www.runi.ac.il/en" aria-label="Reichman University official website"><img class="institution-icon" src="assets/institutions/reichman.png" width="24" height="24" alt=""></a><span>Exchange studies at Reichman University (IDC Herzliya).</span></p></div></article></section>
+
 </main><footer><span>© Aras Yıldız</span><a href="#about">Back to top ↑</a><details class="image-credits"><summary>Image credits</summary><ul><li>Illustrative abdominal MRI, <a href="https://commons.wikimedia.org/wiki/File:Mr_3t_abdomen.jpg">Mr 3t abdomen.jpg</a> by Tomáš Vendiš, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</li><li>Illustrative chest MRI, <a href="https://commons.wikimedia.org/wiki/File:Conventional_MRI_of_the_chest.jpg">Conventional MRI of the chest.jpg</a> by Golshani7, cropped, masked, rotated, and rearranged, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</li></ul></details></footer>
 <script>
 (()=>{const root=document.documentElement,theme=document.getElementById('theme'),motion=document.getElementById('motion');let saved;try{saved=localStorage.getItem('ay-theme')}catch(e){}const setTheme=v=>{root.dataset.theme=v;theme.textContent=v==='dark'?'Light mode':'Dark mode';theme.setAttribute('aria-pressed',String(v==='dark'));try{localStorage.setItem('ay-theme',v)}catch(e){}};setTheme(saved|| (matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));theme.addEventListener('click',()=>setTheme(root.dataset.theme==='dark'?'light':'dark'));if(matchMedia('(prefers-reduced-motion: reduce)').matches){motion.hidden=true;}motion.addEventListener('click',()=>{const paused=root.dataset.motion!=='off';root.dataset.motion=paused?'off':'on';motion.textContent=paused?'Resume animations':'Pause animations';motion.setAttribute('aria-pressed',String(paused));});})();
