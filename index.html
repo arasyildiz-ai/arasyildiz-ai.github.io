@@ -102,9 +102,13 @@ footer:has(.image-credits){flex-wrap:wrap}.image-credits{flex-basis:100%}.image-
   .training-details .research-figure{margin-inline-start:auto}
 }
 @media (hover:hover) and (pointer:fine) and (min-width:761px){
-  .research-figure > svg{transition:transform .18s ease;transform-origin:center}
+  .entry.has-art,.pub.has-art{grid-template-columns:minmax(0,1fr) 240px}
+  .entry.has-art.md-anderson-entry{grid-template-columns:minmax(0,1fr)}
+  .research-intro,.research-exploration{grid-template-columns:minmax(0,1fr) 240px}
+  .md-anderson-entry .research-figure{max-width:240px}
+  .research-figure > svg{transition:transform .18s ease;transform-origin:right center}
   .research-figure:hover > svg{
-    position:relative;z-index:1;transform:scale(1.08);
+    position:relative;z-index:1;transform:scale(1.4);
     box-shadow:0 6px 20px rgb(0 0 0 / 14%);
   }
 }
@@ -145,7 +149,7 @@ html[data-motion=off] .research-figure > svg{transition:none}
     <div><h3>Applications</h3><ul class="interests"><li>Machine learning for medical imaging</li><li>Energy market forecasting</li></ul></div>
   </div>
 </section>
-      <section id="education"><h2>Education</h2><article class="entry"><div class="date">2018–2019</div><div><h3>MSc in Machine Learning</h3><p class="org has-institution-icon"><a class="institution-link" href="https://www.imperial.ac.uk/" aria-label="Imperial College London official website"><img class="institution-icon" src="assets/institutions/imperial.png" width="24" height="24" alt=""></a><span>Imperial College London</span></p></div></article><article class="entry"><div class="date">2014–2018</div><div><h3>BSc in Computer Science</h3><p class="org has-institution-icon"><a class="institution-link" href="https://www.sabanciuniv.edu/en" aria-label="Sabancı University official website"><img class="institution-icon" src="assets/institutions/sabanci.png" width="24" height="24" alt=""></a><span>Sabancı University · Minor in Business Analytics</span></p><p class="has-institution-icon"><a class="institution-link" href="https://www.runi.ac.il/en" aria-label="Reichman University official website"><img class="institution-icon" src="assets/institutions/reichman.png" width="24" height="24" alt=""></a><span>Exchange studies at Reichman University (IDC Herzliya).</span></p></div></article></section>
+      <section id="education"><h2>Education</h2><article class="entry"><div class="date">2018–2019</div><div><h3>MSc in Machine Learning</h3><p class="org has-institution-icon"><a class="institution-link" href="https://www.imperial.ac.uk/" aria-label="Imperial College London official website"><img class="institution-icon" src="assets/institutions/imperial.png" width="24" height="24" alt=""></a><span>Imperial College London</span></p></div></article><article class="entry"><div class="date">2014–2018</div><div><h3>BSc in Computer Science</h3><p class="org has-institution-icon"><a class="institution-link" href="https://www.sabanciuniv.edu/en" aria-label="Sabancı University official website"><img class="institution-icon" src="assets/institutions/sabanci.png" width="24" height="24" alt=""></a><span>Sabancı University · Minor in Business Analytics</span></p><p class="org has-institution-icon"><a class="institution-link" href="https://www.runi.ac.il/en" aria-label="Reichman University official website"><img class="institution-icon" src="assets/institutions/reichman.png" width="24" height="24" alt=""></a><span>Exchange studies at Reichman University.</span></p></div></article></section>
     </div>
   </div>
 </div>
