@@ -64,9 +64,6 @@ header,main,footer{max-width:1080px;padding-inline:36px}header{flex-wrap:wrap}.h
 footer:has(.image-credits){flex-wrap:wrap}.image-credits{flex-basis:100%}.image-credits summary{cursor:pointer;width:fit-content}.image-credits ul{margin:.5rem 0 0;padding-inline-start:1.25rem}
 .training-details summary{cursor:pointer;width:fit-content}
 .training-details .research-figure{margin-top:12px}
-.interest-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.interest-groups h3{margin:0 0 6px;font-size:1rem}
-@media (max-width:680px){.interest-groups{grid-template-columns:minmax(0,1fr)}}
 
 
 .profile-overview{display:grid;grid-template-columns:220px minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start}
@@ -81,7 +78,6 @@ footer:has(.image-credits){flex-wrap:wrap}.image-credits{flex-basis:100%}.image-
 .profile-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:24px}
 .profile-columns section{padding:0;border:0}
 .profile-columns h2{font-size:1.35rem}
-.profile-columns .interest-groups{grid-template-columns:1fr;gap:10px}
 .profile-columns .interests{gap:5px}
 .profile-columns .interests li{padding:2px 7px}
 .profile-columns .entry{display:block;padding:0 0 12px;border:0}
@@ -123,6 +119,7 @@ html[data-motion=off] .research-figure > svg{transition:none}
 @media (max-width:720px){
   .streaming-entry > .research-figure{margin-top:8px}
 }
+.research-intro-figures{display:grid;gap:12px;min-width:0}
 </style>
 </head>
 <body>
@@ -143,20 +140,57 @@ html[data-motion=off] .research-figure > svg{transition:none}
     <div class="profile-columns">
       <section aria-labelledby="interests-title">
   <h2 id="interests-title">Research interests</h2>
-  <div class="interest-groups">
-    <div><h3>Methods</h3><ul class="interests"><li>Deep learning optimization</li><li>Graph neural networks</li><li>Diffusion models</li><li>Causal inference</li></ul></div>
-    <div><h3>Systems</h3><ul class="interests"><li>Distributed training</li></ul></div>
-    <div><h3>Applications</h3><ul class="interests"><li>Machine learning for medical imaging</li><li>Energy market forecasting</li></ul></div>
-  </div>
+  <ul class="interests">
+    <li>Representation learning</li>
+    <li>Deep learning optimization</li>
+    <li>Graph neural networks</li>
+    <li>Diffusion models</li>
+    <li>Causal inference</li>
+    <li>Distributed training</li>
+    <li>Scientific machine learning</li>
+    <li>Machine learning for medical imaging</li>
+    <li>Energy market forecasting</li>
+  </ul>
 </section>
       <section id="education"><h2>Education</h2><article class="entry"><div class="date">2018–2019</div><div><h3>MSc in Machine Learning</h3><p class="org has-institution-icon"><a class="institution-link" href="https://www.imperial.ac.uk/" aria-label="Imperial College London official website"><img class="institution-icon" src="assets/institutions/imperial.png" width="24" height="24" alt=""></a><span>Imperial College London</span></p></div></article><article class="entry"><div class="date">2014–2018</div><div><h3>BSc in Computer Science</h3><p class="org has-institution-icon"><a class="institution-link" href="https://www.sabanciuniv.edu/en" aria-label="Sabancı University official website"><img class="institution-icon" src="assets/institutions/sabanci.png" width="24" height="24" alt=""></a><span>Sabancı University · Minor in Business Analytics</span></p><p class="org has-institution-icon"><a class="institution-link" href="https://www.runi.ac.il/en" aria-label="Reichman University official website"><img class="institution-icon" src="assets/institutions/reichman.png" width="24" height="24" alt=""></a><span>Exchange studies at Reichman University.</span></p></div></article></section>
     </div>
   </div>
 </div>
 <section id="research"><div class="section-heading"><h2>Selected research &amp; technical work</h2><button aria-pressed="false" class="theme-toggle" id="motion" type="button">Pause animations</button></div><p class="figure-note">Illustrations explain general methods; they do not represent proprietary systems, patient data from these projects or measured results.</p>
-<article class="entry has-art md-anderson-entry"><div class="date">2024–2025</div><div class="research-intro"><div class="entry-copy"><h3>Multimodal representation learning for oncology</h3><p class="org has-institution-icon"><a class="institution-link" href="https://www.mdanderson.org/" aria-label="MD Anderson Cancer Center official website"><img class="institution-icon" src="assets/institutions/mdanderson.png" width="24" height="24" alt=""></a><span>MD Anderson Cancer Center · Research Scholar</span></p><p>Built a FAISS-based patient retrieval system and evaluated retrieval quality with radiologists. Fine-tuned CLIP-style vision–language models in PyTorch on HPC infrastructure to embed oncology images and clinical reports in a shared space.</p>
-<p>Used MedSAM to segment abdominal scans, explored LLM-based question answering about the images, and investigated multi-GPU training under memory constraints.</p>
-</div><figure class="research-figure"><svg aria-labelledby="clip-title clip-desc" class="diagram tint-blue" role="img" viewBox="0 0 300 170" xmlns="http://www.w3.org/2000/svg"><title id="clip-title">Image–text alignment</title><desc id="clip-desc">Image and text encoders map paired inputs into a joint embedding space.</desc><rect class="node tint-blue" height="57" rx="6" width="65" x="10" y="18"></rect><rect class="node tint-green" height="57" rx="6" width="65" x="10" y="95"></rect><image href="assets/scans/abdomen-mri.jpg" x="16" y="23" width="53" height="32"/><text class="tiny" text-anchor="middle" x="42" y="68">Abdominal MRI</text><path class="edge" d="M22 105H63"></path><path class="edge" d="M22 112H63"></path><path class="edge" d="M22 119H63"></path><path class="edge" d="M22 126H63"></path><text class="" text-anchor="middle" x="42" y="144">Report</text><rect class="node tint-blue" height="33" rx="6" width="66" x="90" y="31"></rect><rect class="node tint-green" height="33" rx="6" width="66" x="90" y="109"></rect><text class="" text-anchor="middle" x="123" y="44">Image</text><text class="" text-anchor="middle" x="123" y="56">encoder</text><text class="" text-anchor="middle" x="123" y="122">Text</text><text class="" text-anchor="middle" x="123" y="134">encoder</text><path class="edge" d="M75 47H90"></path><path class="track" d="M75 47H90"></path><path class="edge" d="M75 125H90"></path><path class="track" d="M75 125H90"></path><path class="edge" d="M156 47Q170 47 183 70"></path><path class="track" d="M156 47Q170 47 183 70"></path><path class="edge" d="M156 125Q170 125 183 100"></path><path class="track" d="M156 125Q170 125 183 100"></path><rect class="node tint-violet" height="130" rx="6" width="106" x="183" y="22"></rect><text class="" text-anchor="middle" x="236" y="38">Joint space</text><path class="edge" d="M196 49V137H278"></path><path class="edge" d="M212 66l9 9"></path><circle class="blue pulse" cx="212" cy="66" r="4"></circle><circle class="green pulse delay" cx="221" cy="75" r="4"></circle><path class="edge" d="M258 57l9 9"></path><circle class="blue pulse" cx="258" cy="57" r="4"></circle><circle class="green pulse delay" cx="267" cy="66" r="4"></circle><path class="edge" d="M239 110l9 9"></path><circle class="blue pulse" cx="239" cy="110" r="4"></circle><circle class="green pulse delay" cx="248" cy="119" r="4"></circle></svg><figcaption>Image–text alignment</figcaption></figure>
+<article class="entry has-art md-anderson-entry"><div class="date">2024–2025</div><div class="research-intro"><div class="entry-copy"><h3>Multimodal representation learning for oncology</h3><p class="org has-institution-icon"><a class="institution-link" href="https://www.mdanderson.org/" aria-label="MD Anderson Cancer Center official website"><img class="institution-icon" src="assets/institutions/mdanderson.png" width="24" height="24" alt=""></a><span>MD Anderson Cancer Center · Research Scholar</span></p><p>Built a FAISS-based system to retrieve similar patients from clinical reports or text queries. Fine-tuned CLIP-style vision–language models in PyTorch on HPC infrastructure, using held-out validation and test sets for image–report matching.</p>
+<p>Used MedSAM to segment abdominal scans and explored medical vision–language models for question answering about images and reports. Qualitative reviews with radiologists assessed the relevance of retrieved cases, the plausibility of segmentation outputs, and the appropriateness of model responses. Also investigated multi-GPU training under memory constraints.</p>
+</div><div class="research-intro-figures"><figure class="research-figure"><svg aria-labelledby="clip-title clip-desc" class="diagram tint-blue" role="img" viewBox="0 0 300 170" xmlns="http://www.w3.org/2000/svg"><title id="clip-title">Image–text alignment</title><desc id="clip-desc">Image and text encoders map paired inputs into a joint embedding space.</desc><rect class="node tint-blue" height="57" rx="6" width="65" x="10" y="18"></rect><rect class="node tint-green" height="57" rx="6" width="65" x="10" y="95"></rect><image href="assets/scans/abdomen-mri.jpg" x="16" y="23" width="53" height="32"/><text class="tiny" text-anchor="middle" x="42" y="68">Abdominal MRI</text><path class="edge" d="M22 105H63"></path><path class="edge" d="M22 112H63"></path><path class="edge" d="M22 119H63"></path><path class="edge" d="M22 126H63"></path><text class="" text-anchor="middle" x="42" y="144">Report</text><rect class="node tint-blue" height="33" rx="6" width="66" x="90" y="31"></rect><rect class="node tint-green" height="33" rx="6" width="66" x="90" y="109"></rect><text class="" text-anchor="middle" x="123" y="44">Image</text><text class="" text-anchor="middle" x="123" y="56">encoder</text><text class="" text-anchor="middle" x="123" y="122">Text</text><text class="" text-anchor="middle" x="123" y="134">encoder</text><path class="edge" d="M75 47H90"></path><path class="track" d="M75 47H90"></path><path class="edge" d="M75 125H90"></path><path class="track" d="M75 125H90"></path><path class="edge" d="M156 47Q170 47 183 70"></path><path class="track" d="M156 47Q170 47 183 70"></path><path class="edge" d="M156 125Q170 125 183 100"></path><path class="track" d="M156 125Q170 125 183 100"></path><rect class="node tint-violet" height="130" rx="6" width="106" x="183" y="22"></rect><text class="" text-anchor="middle" x="236" y="38">Joint space</text><path class="edge" d="M196 49V137H278"></path><path class="edge" d="M212 66l9 9"></path><circle class="blue pulse" cx="212" cy="66" r="4"></circle><circle class="green pulse delay" cx="221" cy="75" r="4"></circle><path class="edge" d="M258 57l9 9"></path><circle class="blue pulse" cx="258" cy="57" r="4"></circle><circle class="green pulse delay" cx="267" cy="66" r="4"></circle><path class="edge" d="M239 110l9 9"></path><circle class="blue pulse" cx="239" cy="110" r="4"></circle><circle class="green pulse delay" cx="248" cy="119" r="4"></circle></svg><figcaption>Image–text alignment</figcaption></figure>
+<figure class="research-figure">
+  <svg aria-labelledby="medsam-title medsam-desc" class="diagram" role="img" viewBox="0 0 300 154" xmlns="http://www.w3.org/2000/svg">
+    <title id="medsam-title">Segmentation and question answering</title>
+    <desc id="medsam-desc">Two separate workflows. MedSAM segments an abdominal MRI, shown with an illustrative mask. In the second workflow, a question with image or report context is used by a medical vision–language model to generate a text response.</desc>
+    <rect class="node tint-blue" x="10" y="12" width="79" height="62" rx="6"/>
+    <rect class="node tint-violet" x="111" y="22" width="68" height="42" rx="6"/>
+    <rect class="node tint-green" x="201" y="12" width="89" height="62" rx="6"/>
+    <image href="assets/scans/abdomen-mri.jpg" x="26" y="18" width="47" height="35"/>
+    <image href="assets/scans/abdomen-mri.jpg" x="222" y="18" width="47" height="35"/>
+    <path d="M232 40Q234 36 238 36Q242 37 240 40Q238 45 234 43Z M251 37Q255 36 258 39Q260 43 256 43Q251 43 251 37Z" fill="#35d8ba" fill-opacity=".65" stroke="#77ffe3" stroke-width=".6"/>
+    <text class="tiny" x="49.5" y="66" text-anchor="middle">Abdominal MRI</text>
+    <text x="145" y="47" text-anchor="middle">MedSAM</text>
+    <text class="tiny" x="245.5" y="66" text-anchor="middle">Illustrative mask</text>
+
+    <path class="edge" d="M10 83H290"/>
+    <rect class="node tint-blue" x="10" y="92" width="79" height="50" rx="6"/>
+    <rect class="node tint-violet" x="111" y="96" width="68" height="42" rx="6"/>
+    <rect class="node tint-green" x="201" y="96" width="89" height="42" rx="6"/>
+    <text x="49.5" y="106" text-anchor="middle">Question</text>
+    <text class="tiny" x="49.5" y="120" text-anchor="middle">+ image or</text>
+    <text class="tiny" x="49.5" y="132" text-anchor="middle">report context</text>
+    <text class="tiny" x="145" y="113" text-anchor="middle">Medical VLM</text>
+    <text class="tiny" x="145" y="127" text-anchor="middle">Image Q&amp;A</text>
+    <text x="245.5" y="121" text-anchor="middle">Response</text>
+
+    <path class="edge" d="M89 43H109l-4-3m4 3l-4 3 M179 43H199l-4-3m4 3l-4 3 M89 117H109l-4-3m4 3l-4 3 M179 117H199l-4-3m4 3l-4 3"/>
+    <path class="track tint-blue" d="M89 43H105 M179 43H195"/>
+    <path class="track tint-violet delay" d="M89 117H105 M179 117H195"/>
+  </svg>
+  <figcaption>Segmentation and image Q&amp;A</figcaption>
+</figure></div>
 
 </div>
 <div class="research-exploration"><p><strong>Exploratory literature review.</strong> Reviewed research on graph neural networks for modeling the tumor microenvironment and discussed potential applications informally with MD Anderson faculty. One approach is to represent cells as nodes, connect nearby cells, and use message passing to update each cell’s representation with information from its neighbors.</p>
@@ -269,7 +303,7 @@ html[data-motion=off] .research-figure > svg{transition:none}
   <text x="195" y="218" text-anchor="middle">Semantic search</text>
   <text x="195" y="236" text-anchor="middle">Keyword search (BM25)</text>
 </svg><figcaption>Legal agent and tools</figcaption></figure></article>
-<article class="entry has-art"><div class="date">2019</div><div class="entry-copy"><h3>Unsupervised learning from large medical image collections</h3><p class="org has-institution-icon"><a class="institution-link" href="https://www.imperial.ac.uk/" aria-label="Imperial College London official website"><img class="institution-icon" src="assets/institutions/imperial.png" width="24" height="24" alt=""></a><span>Imperial College London · MSc thesis</span></p><p>Investigated self-supervised representation learning and context-conditional GANs on the CheXpert chest X-ray dataset. The goal was to train a multi-label disease classifier on top of a self-supervised pretrained model. DenseNet and ResNet were among the architectures explored.</p><a href="https://stanfordmlgroup.github.io/competitions/chexpert/">CheXpert dataset</a></div><figure class="research-figure"><svg aria-labelledby="ssl-title ssl-desc" class="diagram tint-gold" role="img" viewBox="0 0 300 259" xmlns="http://www.w3.org/2000/svg"><title id="ssl-title">Self-supervised learning tasks</title><desc id="ssl-desc">A conditional GAN generator uses the visible parts of an illustrative chest MRI to predict a masked patch. The original slice shows the reconstruction target. Two additional examples show a rotated slice for angle prediction and a shuffled slice for predicting tile order. An ellipsis indicates that other self-supervised tasks are possible.</desc><text x="150" y="17" text-anchor="middle" style="font-weight:700">Self-supervised objectives</text><rect class="node tint-blue" height="106" rx="6" width="84" x="12" y="26"></rect><image href="assets/scans/chest-mri.jpg" x="24" y="34" width="60" height="70"/><rect fill="#273646" height="28" stroke="#d0dbe5" stroke-dasharray="3 3" width="30" x="39" y="54"></rect><text class="tiny" text-anchor="middle" x="54" y="120">Masked input</text><rect class="node tint-green" height="106" rx="6" width="84" x="204" y="26"></rect><image href="assets/scans/chest-mri.jpg" x="216" y="34" width="60" height="70"/><rect class="pulse" fill="none" height="28" stroke="var(--green)" stroke-dasharray="3 3" width="30" x="231" y="54"></rect><text class="tiny" text-anchor="middle" x="246" y="120">Reconstruction target</text><rect class="node tint-gold" height="43" rx="6" width="88" x="106" y="58"></rect><text class="" text-anchor="middle" x="150" y="75">Conditional GAN</text><text class="" text-anchor="middle" x="150" y="87">Generator</text><path class="edge" d="M96 79H106"></path><path class="track" d="M96 79H106"></path><path class="edge" d="M194 79H204"></path><path class="track" d="M194 79H204"></path>
+<article class="entry has-art"><div class="date">2019</div><div class="entry-copy"><h3>Unsupervised learning from large medical image collections</h3><p class="org has-institution-icon"><a class="institution-link" href="https://www.imperial.ac.uk/" aria-label="Imperial College London official website"><img class="institution-icon" src="assets/institutions/imperial.png" width="24" height="24" alt=""></a><span>Imperial College London · MSc thesis</span></p><p>Investigated self-supervised representation learning and context-conditional GANs on the CheXpert chest X-ray dataset. The goal was to train a multi-label disease classifier on top of a self-supervised pretrained model. The thesis compared self-supervised pretraining with two baselines: training from scratch and ImageNet pretraining. DenseNet and ResNet were among the architectures explored.</p><a href="https://stanfordmlgroup.github.io/competitions/chexpert/">CheXpert dataset</a></div><figure class="research-figure"><svg aria-labelledby="ssl-title ssl-desc" class="diagram tint-gold" role="img" viewBox="0 0 300 259" xmlns="http://www.w3.org/2000/svg"><title id="ssl-title">Self-supervised learning tasks</title><desc id="ssl-desc">A conditional GAN generator uses the visible parts of an illustrative chest MRI to predict a masked patch. The original slice shows the reconstruction target. Two additional examples show a rotated slice for angle prediction and a shuffled slice for predicting tile order. An ellipsis indicates that other self-supervised tasks are possible.</desc><text x="150" y="17" text-anchor="middle" style="font-weight:700">Self-supervised objectives</text><rect class="node tint-blue" height="106" rx="6" width="84" x="12" y="26"></rect><image href="assets/scans/chest-mri.jpg" x="24" y="34" width="60" height="70"/><rect fill="#273646" height="28" stroke="#d0dbe5" stroke-dasharray="3 3" width="30" x="39" y="54"></rect><text class="tiny" text-anchor="middle" x="54" y="120">Masked input</text><rect class="node tint-green" height="106" rx="6" width="84" x="204" y="26"></rect><image href="assets/scans/chest-mri.jpg" x="216" y="34" width="60" height="70"/><rect class="pulse" fill="none" height="28" stroke="var(--green)" stroke-dasharray="3 3" width="30" x="231" y="54"></rect><text class="tiny" text-anchor="middle" x="246" y="120">Reconstruction target</text><rect class="node tint-gold" height="43" rx="6" width="88" x="106" y="58"></rect><text class="" text-anchor="middle" x="150" y="75">Conditional GAN</text><text class="" text-anchor="middle" x="150" y="87">Generator</text><path class="edge" d="M96 79H106"></path><path class="track" d="M96 79H106"></path><path class="edge" d="M194 79H204"></path><path class="track" d="M194 79H204"></path>
   <path class="edge" d="M12 147H288"/>
   <g transform="translate(0 -30)">
   <rect class="node tint-violet" x="12" y="191" width="132" height="86" rx="6"/>
